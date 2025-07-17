@@ -6,6 +6,8 @@ import Home from "../Pages/Home/Home";
 import AuthLayout from "../Layouts/AuthLayout";
 import Login from "../Pages/Authentication/Login";
 import Register from "../Pages/Authentication/Register";
+import Events from "../Pages/Events/Events";
+import CreateEvent from "../Pages/CreateEvent/CreateEvent";
 
 const router = createBrowserRouter([
   {
@@ -15,6 +17,14 @@ const router = createBrowserRouter([
       {
         index: true,
         Component: Home
+      },
+      {
+        path: 'create-event',
+        Component: CreateEvent
+      },
+      {
+        path: "events",       // <-- Add this route for events
+        Component: Events
       }
     ]
   },
@@ -28,10 +38,10 @@ const router = createBrowserRouter([
       },
       {
         path: 'register',
-      Component:Register
+        Component: Register
       },
     ]
- }
+  }
 ]);
 
 
