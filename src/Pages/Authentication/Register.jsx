@@ -1,39 +1,44 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import { useForm } from 'react-hook-form';
-
-
-
 import Swal from 'sweetalert2';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import UseAuth from '../../Hooks/UseAuth';
+import saveUserToDB from '../../Api/saveUserToDb';
 import { Link } from 'react-router';
+
+
+
 
 const Register = () => {
   const { register, handleSubmit, formState: { errors } } = useForm();
   const { createUser, updateUserProfile } = UseAuth();
   const [showPassword, setShowPassword] = useState(false);
 
-  const onSubmit = (data) => {
-    createUser(data.email, data.password)
-      .then(result => {
-        const userProfile = {
-          displayName: data.name,
-          photoURL: data.photoURL
-        };
+  const onSubmit = async (data) => {
+    try {
+      const result = await createUser(data.email, data.password);
+      
+      
+      const userProfile = {
+        displayName: data.name,
+        photoURL: data.photoURL
+      };
 
-        updateUserProfile(userProfile)
-          .then(() => {
-            Swal.fire('Success', 'Registration complete!', 'success');
-          })
-          .catch(error => {
-            console.error('Profile update error:', error);
-            Swal.fire('Error', 'Failed to update profile', 'error');
-          });
-      })
-      .catch(error => {
-        console.error('Registration error:', error);
-        Swal.fire('Error', error.message, 'error');
+      await updateUserProfile(userProfile);
+
+      //  Save to DB
+      await saveUserToDB({
+        name: data.name,
+        email: data.email,
+        photoURL: data.photoURL,
+        role: 'user'
       });
+
+      Swal.fire('Success', 'Registration complete!', 'success');
+    } catch (error) {
+      console.error('Registration error:', error);
+      Swal.fire('Error', error.message || 'Something went wrong', 'error');
+    }
   };
 
   return (
