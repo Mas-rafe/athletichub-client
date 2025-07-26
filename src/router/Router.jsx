@@ -8,6 +8,7 @@ import Login from "../Pages/Authentication/Login";
 import Register from "../Pages/Authentication/Register";
 import Events from "../Pages/Events/Events";
 import CreateEvent from "../Pages/CreateEvent/CreateEvent";
+import EventsDetails from "../Pages/Events/EventsDetails";
 
 const router = createBrowserRouter([
   {
@@ -23,8 +24,12 @@ const router = createBrowserRouter([
         Component: CreateEvent
       },
       {
-        path: "events",       // <-- Add this route for events
+        path: "events",
         Component: Events
+      },
+      {
+        path: "events/:id",
+        Component: EventsDetails
       }
     ]
   },

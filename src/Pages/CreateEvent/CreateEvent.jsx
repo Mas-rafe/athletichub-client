@@ -19,6 +19,7 @@ const CreateEvent = () => {
       image: data.image,
       creator_email: user?.email,
       creator_name: user?.displayName,
+      location:data.location
     };
 
     try {
@@ -52,6 +53,7 @@ const CreateEvent = () => {
         <textarea {...register("description")} placeholder="Event Description" className="textarea textarea-bordered w-full" required></textarea>
         
         <input {...register("image")} placeholder="Event Image URL" className="input input-bordered w-full"  />
+        <input {...register("location")} placeholder="Enter the location" className="input input-bordered w-full" required  />
 
         <button type="submit" className="btn btn-primary w-full mt-4">Create Event</button>
       </form>

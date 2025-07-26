@@ -1,17 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 import { FaCalendarAlt, FaMapMarkerAlt } from "react-icons/fa";
 import axios from "axios";
 import { Link } from "react-router";
 
 const Home = () => {
-  const [events, setEvents] = useState([]);
+  // const [events, setEvents] = useState([]);
 
   useEffect(() => {
     // Replace with your API later
     axios.get("/api/events") // For now, use dummy JSON or local data
       .then(res => {
-        setEvents(res.data);
+        // setEvents(res.data);
       })
       .catch(err => {
         console.error("Error fetching events", err);
@@ -36,8 +36,10 @@ const Home = () => {
       {/* Featured Events */}
       <h2 className="text-3xl font-bold mb-4 text-center">Featured Events</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {
+        {/* {
           events.slice(0, 6).map(event => (
+          
+            
             <div key={event._id} className="card bg-base-100 shadow-xl">
               <figure><img src={event.image} alt={event.title} className="h-52 w-full object-cover" /></figure>
               <div className="card-body">
@@ -53,7 +55,7 @@ const Home = () => {
               </div>
             </div>
           ))
-        }
+        } */}
       </div>
     </div>
   );
