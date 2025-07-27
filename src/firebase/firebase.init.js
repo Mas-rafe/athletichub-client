@@ -6,12 +6,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyB8TByYgmSsfqcxgGSiDpz38-9LE38tfx0",
-  authDomain: "athletichub-9f583.firebaseapp.com",
-  projectId: "athletichub-9f583",
-  storageBucket: "athletichub-9f583.firebasestorage.app",
-  messagingSenderId: "835826531168",
-  appId: "1:835826531168:web:b2685dab802b16bf3ebc05"
+  apiKey: import.meta.env.VITE_apiKey,
+  authDomain: import.meta.env.VITE_authDomain, 
+  projectId: import.meta.env.VITE_projectId, 
+  storageBucket: import.meta.env.VITE_storageBucket,
+  messagingSenderId: import.meta.env.VITE_messagingSenderId,
+  appId: import.meta.env.VITE_appId 
 };
 
 // Initialize Firebase

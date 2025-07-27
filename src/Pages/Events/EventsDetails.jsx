@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 
-import useAuth from "../../hooks/useAuth";
+
 import Swal from "sweetalert2";
 
 import { useParams } from "react-router";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
+import UseAuth from "../../Hooks/UseAuth";
 
 const EventDetails = () => {
   const { id } = useParams();
-  const { user } = useAuth();
+  const { user } = UseAuth();
   const axiosSecure = useAxiosSecure();
 
   const [event, setEvent] = useState(null);

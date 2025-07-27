@@ -34,8 +34,8 @@ const Navbar = () => {
       {user && (
         <>
           <li><NavLink to="/create-event">Book Event</NavLink></li>
-          <li><NavLink to="/myBookings">My Bookings</NavLink></li>
-          <li><NavLink to="/manageEvents">Manage Events</NavLink></li>
+          <li><NavLink to="/my-bookings">My Bookings</NavLink></li>
+          <li><NavLink to="/manage-events">Manage Events</NavLink></li>
         </>
       )}
     </>

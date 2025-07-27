@@ -9,6 +9,9 @@ import Register from "../Pages/Authentication/Register";
 import Events from "../Pages/Events/Events";
 import CreateEvent from "../Pages/CreateEvent/CreateEvent";
 import EventsDetails from "../Pages/Events/EventsDetails";
+import MyBookings from "../Pages/Bookings/MyBookings";
+import ManageEvents from "../Pages/ManageEvents/ManageEvents";
+import UpdateEvent from "../Pages/ManageEvents/UpdateEvent";
 
 const router = createBrowserRouter([
   {
@@ -30,6 +33,18 @@ const router = createBrowserRouter([
       {
         path: "events/:id",
         Component: EventsDetails
+      },
+      {
+        path:"my-bookings",
+        Component: MyBookings
+      },
+      {
+        path:"manage-events",
+        Component: ManageEvents
+      },
+      {
+        path:"update-event/:id",
+        Component: UpdateEvent
       }
     ]
   },

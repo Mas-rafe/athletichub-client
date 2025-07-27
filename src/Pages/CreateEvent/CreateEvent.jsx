@@ -2,11 +2,13 @@ import { useForm } from "react-hook-form";
 
 import Swal from "sweetalert2";
 
-import UseAuth from "../../Hooks/UseAuth";
+
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
+import UseAuth from "../../Hooks/UseAuth";
+
 
 const CreateEvent = () => {
-  const { user } = UseAuth
+  const { user } = UseAuth();
   const axiosSecure = useAxiosSecure();
   const { register, handleSubmit, reset } = useForm();
 
