@@ -12,6 +12,7 @@ import EventsDetails from "../Pages/Events/EventsDetails";
 import MyBookings from "../Pages/Bookings/MyBookings";
 import ManageEvents from "../Pages/ManageEvents/ManageEvents";
 import UpdateEvent from "../Pages/ManageEvents/UpdateEvent";
+import PrivateRoute from "../Routes/PrivateRoutes";
 
 const router = createBrowserRouter([
   {
@@ -24,7 +25,9 @@ const router = createBrowserRouter([
       },
       {
         path: 'create-event',
-        Component: CreateEvent
+        element: <PrivateRoute>
+          <CreateEvent></CreateEvent>
+        </PrivateRoute>
       },
       {
         path: "events",
@@ -32,19 +35,27 @@ const router = createBrowserRouter([
       },
       {
         path: "events/:id",
-        Component: EventsDetails
+        element:<PrivateRoute>
+          <EventsDetails></EventsDetails>
+        </PrivateRoute>
       },
       {
         path:"my-bookings",
-        Component: MyBookings
+        element:<PrivateRoute>
+          <MyBookings></MyBookings>
+        </PrivateRoute>
       },
       {
         path:"manage-events",
-        Component: ManageEvents
+         element:<PrivateRoute>
+          <ManageEvents></ManageEvents>
+        </PrivateRoute>
       },
       {
         path:"update-event/:id",
-        Component: UpdateEvent
+        element:<PrivateRoute>
+          <UpdateEvent></UpdateEvent>
+        </PrivateRoute>
       }
     ]
   },

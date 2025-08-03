@@ -7,7 +7,7 @@ const Events = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get('http://localhost:3000/events') // Your backend events API endpoint
+    axios.get('https://athletichub-server.vercel.app/events') // Your backend events API endpoint
       .then(res => {
         setEvents(res.data);
         setLoading(false);
@@ -43,7 +43,7 @@ const Events = () => {
               📅 {new Date(event.date).toLocaleDateString()}
             </div>
             <div className="badge badge-outline badge-secondary">
-              📍 {event.location}
+               {event.location}
             </div>
           </div>
           <div className="card-actions justify-end mt-4">

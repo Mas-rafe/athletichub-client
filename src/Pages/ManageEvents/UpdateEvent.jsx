@@ -12,7 +12,7 @@ const UpdateEvent = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get(`http://localhost:3000/events/${id}`)
+    axios.get(`https://athletichub-server.vercel.app/events/${id}`)
       .then(res => {
         reset(res.data); // Prefill the form
         setLoading(false);
@@ -25,7 +25,7 @@ const UpdateEvent = () => {
 
   const onSubmit = async (data) => {
     try {
-      const res = await axios.put(`http://localhost:3000/events/${id}`, data);
+      const res = await axios.put(`https://athletichub-server.vercel.app/events/${id}`, data);
       if (res.data?.modifiedCount > 0 || res.data?.acknowledged) {
         navigate("/manage-events");
       }
