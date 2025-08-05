@@ -4,6 +4,8 @@ import './index.css'
 import router from './router/Router'
 import { RouterProvider } from 'react-router'
 import AuthProvider from './Contexts/AuthProvider'
+import "react-responsive-carousel/lib/styles/carousel.min.css";
+
 
 
 

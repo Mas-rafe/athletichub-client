@@ -1,18 +1,17 @@
 import { useForm } from "react-hook-form";
 import { useEffect, useState } from "react";
-
-
 import { useNavigate, useParams } from "react-router";
-import axios from "axios";
+import useAxiosSecure from "../../Hooks/useAxiosSecure";
 
 const UpdateEvent = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { register, handleSubmit, reset } = useForm();
+  const axiosSecure = useAxiosSecure();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get(`https://athletichub-server.vercel.app/events/${id}`)
+    axiosSecure.get(`/events/${id}`)
       .then(res => {
         reset(res.data); // Prefill the form
         setLoading(false);
@@ -21,13 +20,18 @@ const UpdateEvent = () => {
         console.error("Failed to fetch event:", err);
         setLoading(false);
       });
-  }, [id, reset]);
+  }, [id, reset, axiosSecure]);
 
   const onSubmit = async (data) => {
+    //  remove _id before sending
+    delete data._id;
+
     try {
-      const res = await axios.put(`https://athletichub-server.vercel.app/events/${id}`, data);
-      if (res.data?.modifiedCount > 0 || res.data?.acknowledged) {
+      const res = await axiosSecure.put(`/events/${id}`, data);
+      if (res.data?.success) {
         navigate("/manage-events");
+      } else {
+        console.warn("No update occurred");
       }
     } catch (error) {
       console.error("Update failed:", error);

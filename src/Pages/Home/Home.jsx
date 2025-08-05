@@ -3,12 +3,17 @@ import { FaCalendarAlt, FaMapMarkerAlt } from "react-icons/fa";
 import axios from "axios";
 import { Link } from "react-router";
 
+import bnr1 from '../../assets/banner/bnr1.jpg';
+import bnr2 from '../../assets/banner/bnr2.jpg';
+import bnr3 from '../../assets/banner/bnr3.jpg';
+import { Carousel } from "react-responsive-carousel";
+
 
 const Home = () => {
   const [events, setEvents] = useState([]);
 
   useEffect(() => {
-    axios.get("https://athletichub-server.vercel.app/events") // ← replace with actual API
+    axios.get("https://athletichub-server.vercel.app/events")
       .then(res => {
         const sorted = res.data.sort((a, b) => new Date(a.date) - new Date(b.date));
         setEvents(sorted.slice(0, 6));
@@ -21,39 +26,40 @@ const Home = () => {
   return (
     <div className="px-4 md:px-10">
       {/* Banner Carousel */}
-      <div className="mt-4 mb-8 rounded-xl overflow-hidden">
-        <div className="carousel w-full h-[300px] md:h-[400px]">
-          <div id="slide1" className="carousel-item relative w-full">
-            <img src="https://i.ibb.co/k9Yk81R/sports1.jpg" className="w-full object-cover" />
-            <div className="absolute bottom-0 bg-black bg-opacity-50 text-white p-4 w-full text-center">
-              <h2 className="text-2xl md:text-4xl font-bold">Summer Marathon 2025</h2>
-              <p>Join the biggest run of the year!</p>
-            </div>
-            <a href="#slide3" className="absolute left-2 top-1/2 transform -translate-y-1/2 btn btn-circle">❮</a>
-            <a href="#slide2" className="absolute right-2 top-1/2 transform -translate-y-1/2 btn btn-circle">❯</a>
-          </div>
-
-          <div id="slide2" className="carousel-item relative w-full">
-            <img src="https://i.ibb.co/wKHFm9m/sports2.jpg" className="w-full object-cover" />
-            <div className="absolute bottom-0 bg-black bg-opacity-50 text-white p-4 w-full text-center">
-              <h2 className="text-2xl md:text-4xl font-bold">Youth Football Championship</h2>
-              <p>Register your team now!</p>
-            </div>
-            <a href="#slide1" className="absolute left-2 top-1/2 transform -translate-y-1/2 btn btn-circle">❮</a>
-            <a href="#slide3" className="absolute right-2 top-1/2 transform -translate-y-1/2 btn btn-circle">❯</a>
-          </div>
-
-          <div id="slide3" className="carousel-item relative w-full">
-            <img src="https://i.ibb.co/8NV2ZD1/sports3.jpg" className="w-full object-cover" />
-            <div className="absolute bottom-0 bg-black bg-opacity-50 text-white p-4 w-full text-center">
-              <h2 className="text-2xl md:text-4xl font-bold">Open Badminton Tournament</h2>
-              <p>Book your spot today!</p>
-            </div>
-            <a href="#slide2" className="absolute left-2 top-1/2 transform -translate-y-1/2 btn btn-circle">❮</a>
-            <a href="#slide1" className="absolute right-2 top-1/2 transform -translate-y-1/2 btn btn-circle">❯</a>
+      <Carousel
+        autoPlay
+        infiniteLoop
+        interval={3000}
+        transitionTime={800}
+        showThumbs={false}
+        showStatus={false}
+        stopOnHover
+        className="mb-10 rounded-xl overflow-hidden"
+      >
+        <div>
+          <img src={bnr1} alt="Summer Marathon" className="h-[300px] md:h-[400px] w-full object-cover" />
+          <div className="legend bg-black bg-opacity-50 text-white p-4 text-center">
+            <h2 className="text-xl md:text-3xl font-bold">Summer Marathon 2025</h2>
+            <p>Join the biggest run of the year!</p>
           </div>
         </div>
-      </div>
+        <div>
+          <img src={bnr2} alt="Football Championship" className="h-[300px] md:h-[400px] w-full object-cover" />
+          <div className="legend bg-black bg-opacity-50 text-white p-4 text-center">
+            <h2 className="text-xl md:text-3xl font-bold">Youth Football Championship</h2>
+            <p>Register your team now!</p>
+          </div>
+        </div>
+        <div>
+          <img src={bnr3} alt="Badminton Tournament" className="h-[300px] md:h-[400px] w-full object-cover" />
+          <div className="legend bg-black bg-opacity-50 text-white p-4 text-center">
+            <h2 className="text-xl md:text-3xl font-bold">Open Badminton Tournament</h2>
+            <p>Book your spot today!</p>
+          </div>
+        </div>
+      </Carousel>
+
+
 
       {/* Featured Events */}
       <div className="mb-10">

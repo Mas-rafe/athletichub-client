@@ -26,34 +26,41 @@ const EventDetails = () => {
         setLoading(false);
       });
   }, [axiosSecure, id]);
-  
-const handleBookNow = async () => {
-  if (!user) {
-    return Swal.fire("You need to login first", "", "warning");
-  }
 
-  try {
-
-    const existsRes = await axiosSecure.get(`/bookings/check?eventId=${event._id}&email=${user.email}`);
-    if (existsRes.data.exists) {
-      return Swal.fire("Already Booked", "You have already booked this event.", "info");
+  const handleBookNow = async () => {
+    if (!user) {
+      return Swal.fire("You need to login first", "", "warning");
     }
 
-    const bookingData = {
-      ...event,
-      user_email: user.email,
-      event_id: event._id,
-    };
+    try {
 
-    const res = await axiosSecure.post("/bookings", bookingData);
-    if (res.data.insertedId) {
-      Swal.fire("Success", "Event booked successfully!", "success");
+      const existsRes = await axiosSecure.get(`/bookings/check?eventId=${event._id}&email=${user.email}`);
+      if (existsRes.data.exists) {
+        return Swal.fire("Already Booked", "You have already booked this event.", "info");
+      }
+
+      const { _id, name, description, date, location, organizer } = event;
+
+      const bookingData = {
+        event_id: _id,
+        user_email: user.email,
+        name,
+        description,
+        date,
+        location,
+        organizer,
+      };
+
+
+      const res = await axiosSecure.post("/bookings", bookingData);
+      if (res.data.insertedId) {
+        Swal.fire("Success", "Event booked successfully!", "success");
+      }
+    } catch (error) {
+      console.error(error);
+      Swal.fire("Error", "Something went wrong", "error");
     }
-  } catch (error) {
-    console.error(error);
-    Swal.fire("Error", "Something went wrong", "error");
-  }
-};
+  };
 
 
   if (loading) return <div className="text-center py-20">Loading...</div>;

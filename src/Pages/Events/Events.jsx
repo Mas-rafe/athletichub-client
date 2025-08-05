@@ -30,7 +30,7 @@ const Events = () => {
       <div key={event._id} className="card bg-base-100 shadow-xl hover:shadow-2xl transition duration-300 border">
         <figure className="h-48 bg-gray-100 overflow-hidden">
           <img
-            src={event.image || "https://via.placeholder.com/400x250?text=Event+Image"}
+            src={event.image}
             alt={event.name}
             className="object-cover w-full h-full"
           />
