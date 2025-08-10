@@ -7,7 +7,7 @@ const Events = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get('https://athletichub-server.vercel.app/events') // Your backend events API endpoint
+    axios.get('https://athletichub-server.vercel.app/events') 
       .then(res => {
         setEvents(res.data);
         setLoading(false);
